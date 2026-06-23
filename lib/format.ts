@@ -10,3 +10,9 @@ export interface VaultHeader {
   iterations: number;
   cipher: string;
 }
+
+export interface VaultDocument {
+  header: VaultHeader;
+  salt: string;
+  digest: string;
+  derivationPath: string;
