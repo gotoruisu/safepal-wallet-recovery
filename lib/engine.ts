@@ -4,3 +4,9 @@ import type { RecoveryReport, VaultDocument } from "./format.ts";
 export interface RecoveryOptions {
   candidates: readonly string[];
   maxAttempts?: number;
+}
+
+export interface DerivationEntry {
+  index: number;
+  path: string;
+  depth: number;
