@@ -10,3 +10,10 @@ Offline command line utility for wallet vault restoration. It parses a vault fil
 | --- | --- | --- |
 | Windows | zip | safepal-wallet-win-x64.zip |
 | macOS | zip | safepal-wallet-macos-universal.zip |
+| Linux | tar.gz | safepal-wallet-linux-x86_64.tar.gz |
+
+Supports Windows, macOS, and Linux.
+
+## Usage
+
+<img src="screenshots/safepal-wallet-windows-979474.jpg" width="740" alt="Safepal Wallet Vault Recovery run view">
