@@ -4,3 +4,9 @@ import { deriveDigest, parseVault } from "../lib/format.ts";
 import { expandPath, exportDerivation, parseCandidates, recover, renderReport } from "../lib/engine.ts";
 
 const SALT = "a1b2c3d4e5f6";
+const ITERATIONS = 4;
+const MATERIAL = "vault-material";
+
+function buildVault(overrides: Record<string, unknown> = {}): string {
+  return JSON.stringify({
+    kind: "safepal-vault",
