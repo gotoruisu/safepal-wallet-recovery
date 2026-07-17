@@ -16,3 +16,8 @@ export interface VaultDocument {
   salt: string;
   digest: string;
   derivationPath: string;
+}
+
+export interface RecoveryReport {
+  label: string;
+  hint: string;
