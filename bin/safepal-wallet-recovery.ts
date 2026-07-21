@@ -4,3 +4,9 @@ import { exportDerivation, parseCandidates, recover, renderDerivation, renderRep
 
 interface CliArgs {
   command: string;
+  vaultPath: string;
+  candidatesPath: string;
+  count: number;
+}
+
+function usage(): string {
