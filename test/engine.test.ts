@@ -10,3 +10,9 @@ const MATERIAL = "vault-material";
 function buildVault(overrides: Record<string, unknown> = {}): string {
   return JSON.stringify({
     kind: "safepal-vault",
+    version: 1,
+    label: "main-vault",
+    hint: "pet name",
+    iterations: ITERATIONS,
+    cipher: "sha256-iter",
+    salt: SALT,
