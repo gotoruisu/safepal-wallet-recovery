@@ -21,3 +21,9 @@ export interface VaultDocument {
 export interface RecoveryReport {
   label: string;
   hint: string;
+  attempts: number;
+  matched: boolean;
+  derivationPath: string;
+  fingerprint: string;
+}
+
