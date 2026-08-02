@@ -27,3 +27,9 @@ export interface RecoveryReport {
   fingerprint: string;
 }
 
+const KNOWN_KINDS: readonly VaultKind[] = ["safepal-vault", "generic-keystore"];
+const HEX_RE = /^[0-9a-f]+$/i;
+const PATH_RE = /^m(\/\d+'?)+$/;
+
+export function isHex(value: string): boolean {
+  return value.length > 0 && value.length % 2 === 0 && HEX_RE.test(value);
