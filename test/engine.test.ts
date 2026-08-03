@@ -16,3 +16,10 @@ function buildVault(overrides: Record<string, unknown> = {}): string {
     iterations: ITERATIONS,
     cipher: "sha256-iter",
     salt: SALT,
+    digest: deriveDigest(MATERIAL, SALT, ITERATIONS),
+    derivationPath: "m/44'/0'/0'",
+    ...overrides,
+  });
+}
+
+test("parseVault validates structure and rejects malformed documents", () => {
