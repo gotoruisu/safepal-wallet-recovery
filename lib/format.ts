@@ -33,3 +33,9 @@ const PATH_RE = /^m(\/\d+'?)+$/;
 
 export function isHex(value: string): boolean {
   return value.length > 0 && value.length % 2 === 0 && HEX_RE.test(value);
+}
+
+export function sha256Hex(input: string): string {
+  return createHash("sha256").update(input, "utf8").digest("hex");
+}
+
