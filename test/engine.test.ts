@@ -23,3 +23,9 @@ function buildVault(overrides: Record<string, unknown> = {}): string {
 }
 
 test("parseVault validates structure and rejects malformed documents", () => {
+  const vault = parseVault(buildVault());
+  assert.equal(vault.header.kind, "safepal-vault");
+  assert.equal(vault.header.label, "main-vault");
+  assert.equal(vault.header.iterations, ITERATIONS);
+  assert.equal(vault.derivationPath, "m/44'/0'/0'");
+
