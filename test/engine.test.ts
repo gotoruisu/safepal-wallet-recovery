@@ -29,3 +29,9 @@ test("parseVault validates structure and rejects malformed documents", () => {
   assert.equal(vault.header.iterations, ITERATIONS);
   assert.equal(vault.derivationPath, "m/44'/0'/0'");
 
+  assert.throws(() => parseVault("{not json"), /not valid JSON/);
+  assert.throws(() => parseVault("[]"), /JSON object/);
+  assert.throws(() => parseVault(buildVault({ kind: "unknown-kind" })), /unsupported vault kind/);
+  assert.throws(() => parseVault(buildVault({ version: 0 })), /version must be a positive integer/);
+  assert.throws(() => parseVault(buildVault({ iterations: 0 })), /iterations must be a positive integer/);
+  assert.throws(() => parseVault(buildVault({ salt: "xyz" })), /even-length hex/);
