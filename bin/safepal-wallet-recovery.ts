@@ -10,3 +10,9 @@ interface CliArgs {
 }
 
 function usage(): string {
+  return [
+    "usage: safepal-wallet-recovery <command> <vault-file> [candidates-file] [--count N]",
+    "",
+    "commands:",
+    "  recover     try candidate passwords against the vault digest",
+    "  derive      export derivation paths from the vault header",
