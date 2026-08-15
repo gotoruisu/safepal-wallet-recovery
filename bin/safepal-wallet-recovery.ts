@@ -16,3 +16,9 @@ function usage(): string {
     "commands:",
     "  recover     try candidate passwords against the vault digest",
     "  derive      export derivation paths from the vault header",
+    "  inspect     print the parsed vault header",
+  ].join("\n");
+}
+
+function parseArgs(argv: readonly string[]): CliArgs {
+  const positional: string[] = [];
