@@ -10,3 +10,9 @@ export interface DerivationEntry {
   index: number;
   path: string;
   depth: number;
+  hardened: boolean;
+}
+
+export interface DerivationExport {
+  label: string;
+  basePath: string;
