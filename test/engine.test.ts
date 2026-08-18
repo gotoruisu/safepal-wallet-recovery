@@ -35,3 +35,9 @@ test("parseVault validates structure and rejects malformed documents", () => {
   assert.throws(() => parseVault(buildVault({ version: 0 })), /version must be a positive integer/);
   assert.throws(() => parseVault(buildVault({ iterations: 0 })), /iterations must be a positive integer/);
   assert.throws(() => parseVault(buildVault({ salt: "xyz" })), /even-length hex/);
+  assert.throws(() => parseVault(buildVault({ digest: "ab12" })), /64-character hex/);
+  assert.throws(() => parseVault(buildVault({ derivationPath: "44/0/0" })), /derivationPath/);
+});
+
+test("recover finds the matching candidate and reports attempt count", () => {
+  const vault = parseVault(buildVault());
