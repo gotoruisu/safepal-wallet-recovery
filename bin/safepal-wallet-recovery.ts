@@ -22,3 +22,9 @@ function usage(): string {
 
 function parseArgs(argv: readonly string[]): CliArgs {
   const positional: string[] = [];
+  let count = 3;
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--count") {
+      const next = argv[i + 1];
+      if (next === undefined) {
