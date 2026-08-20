@@ -28,3 +28,9 @@ function parseArgs(argv: readonly string[]): CliArgs {
     if (arg === "--count") {
       const next = argv[i + 1];
       if (next === undefined) {
+        throw new Error("--count requires a value");
+      }
+      count = Number(next);
+      i += 1;
+    } else if (arg.startsWith("--")) {
+      throw new Error(`unknown option: ${arg}`);
