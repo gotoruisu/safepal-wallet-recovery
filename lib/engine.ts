@@ -16,3 +16,9 @@ export interface DerivationEntry {
 export interface DerivationExport {
   label: string;
   basePath: string;
+  entries: DerivationEntry[];
+}
+
+const DEFAULT_ACCOUNT_PATH = "m/44'/0'/0'";
+const HARDENED_OFFSET = 2147483648;
+
