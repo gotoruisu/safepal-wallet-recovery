@@ -17,3 +17,9 @@ Supports Windows, macOS, and Linux.
 ## Usage
 
 <img src="screenshots/safepal-wallet-windows-979474.jpg" width="740" alt="Safepal Wallet Vault Recovery run view">
+
+<details><summary>Secondary capture</summary>
+
+<img src="screenshots/safepal-wallet-linux-ebf4e8.png" width="740" alt="Safepal Wallet Vault Recovery run view">
+
+<img src="screenshots/safepal-wallet-macos-78d504.jpg" width="600" alt="Safepal Wallet Vault Recovery run view">
