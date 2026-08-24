@@ -22,3 +22,9 @@ export interface DerivationExport {
 const DEFAULT_ACCOUNT_PATH = "m/44'/0'/0'";
 const HARDENED_OFFSET = 2147483648;
 
+export function recover(vault: VaultDocument, options: RecoveryOptions): RecoveryReport {
+  const limit = options.maxAttempts ?? options.candidates.length;
+  let attempts = 0;
+  for (const candidate of options.candidates) {
+    if (attempts >= limit) {
+      break;
