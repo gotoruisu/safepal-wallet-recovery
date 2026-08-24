@@ -34,3 +34,9 @@ function parseArgs(argv: readonly string[]): CliArgs {
       i += 1;
     } else if (arg.startsWith("--")) {
       throw new Error(`unknown option: ${arg}`);
+    } else {
+      positional.push(arg);
+    }
+  }
+  if (positional.length === 0) {
+    throw new Error("missing command");
