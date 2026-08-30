@@ -40,3 +40,9 @@ function parseArgs(argv: readonly string[]): CliArgs {
   }
   if (positional.length === 0) {
     throw new Error("missing command");
+  }
+  if (positional.length < 2) {
+    throw new Error("missing vault file");
+  }
+  if (!Number.isInteger(count) || count < 1 || count > 50) {
+    throw new Error("--count must be an integer between 1 and 50");
