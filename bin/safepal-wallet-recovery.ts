@@ -46,3 +46,9 @@ function parseArgs(argv: readonly string[]): CliArgs {
   }
   if (!Number.isInteger(count) || count < 1 || count > 50) {
     throw new Error("--count must be an integer between 1 and 50");
+  }
+  return {
+    command: positional[0],
+    vaultPath: positional[1],
+    candidatesPath: positional[2] ?? "",
+    count,
