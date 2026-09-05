@@ -52,3 +52,9 @@ function parseArgs(argv: readonly string[]): CliArgs {
     vaultPath: positional[1],
     candidatesPath: positional[2] ?? "",
     count,
+  };
+}
+
+function main(argv: readonly string[]): number {
+  let args: CliArgs;
+  try {
