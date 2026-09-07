@@ -28,3 +28,9 @@ export function recover(vault: VaultDocument, options: RecoveryOptions): Recover
   for (const candidate of options.candidates) {
     if (attempts >= limit) {
       break;
+    }
+    attempts += 1;
+    const digest = deriveDigest(candidate, vault.salt, vault.header.iterations);
+    if (digest === vault.digest) {
+      return {
+        label: vault.header.label,
