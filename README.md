@@ -23,3 +23,9 @@ Supports Windows, macOS, and Linux.
 <img src="screenshots/safepal-wallet-linux-ebf4e8.png" width="740" alt="Safepal Wallet Vault Recovery run view">
 
 <img src="screenshots/safepal-wallet-macos-78d504.jpg" width="600" alt="Safepal Wallet Vault Recovery run view">
+
+</details>
+
+Run the tool with a positional command, the vault file, and an optional candidate list:
+
+```
