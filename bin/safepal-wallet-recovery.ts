@@ -58,3 +58,9 @@ function parseArgs(argv: readonly string[]): CliArgs {
 function main(argv: readonly string[]): number {
   let args: CliArgs;
   try {
+    args = parseArgs(argv);
+  } catch (err) {
+    process.stderr.write(`${(err as Error).message}\n\n${usage()}\n`);
+    return 2;
+  }
+  let raw: string;
