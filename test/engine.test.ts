@@ -41,3 +41,9 @@ test("parseVault validates structure and rejects malformed documents", () => {
 
 test("recover finds the matching candidate and reports attempt count", () => {
   const vault = parseVault(buildVault());
+  const candidates = parseCandidates("wrong-one\nvault-material\nwrong-two\n");
+  const report = recover(vault, { candidates });
+  assert.equal(report.matched, true);
+  assert.equal(report.attempts, 2);
+  assert.equal(report.label, "main-vault");
+  assert.equal(report.derivationPath, "m/44'/0'/0'");
