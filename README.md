@@ -29,3 +29,9 @@ Supports Windows, macOS, and Linux.
 Run the tool with a positional command, the vault file, and an optional candidate list:
 
 ```
+safepal-wallet-recovery recover vault.json candidates.txt
+safepal-wallet-recovery derive vault.json --count 5
+safepal-wallet-recovery inspect vault.json
+```
+
+The vault document is a JSON object with `kind`, `version`, `label`, `hint`, `iterations`, `cipher`, `salt`, `digest` and `derivationPath`. Candidate passphrases are read from a plain text file, one per line.
