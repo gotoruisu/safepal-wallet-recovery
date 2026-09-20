@@ -70,3 +70,9 @@ function main(argv: readonly string[]): number {
     process.stderr.write(`cannot read vault: ${(err as Error).message}\n`);
     return 1;
   }
+  const vault = parseVault(raw);
+  if (args.command === "inspect") {
+    process.stdout.write(`${JSON.stringify(vault.header, null, 2)}\n`);
+    return 0;
+  }
+  if (args.command === "derive") {
