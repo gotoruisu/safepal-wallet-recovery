@@ -64,3 +64,9 @@ function main(argv: readonly string[]): number {
     return 2;
   }
   let raw: string;
+  try {
+    raw = readFileSync(args.vaultPath, "utf8");
+  } catch (err) {
+    process.stderr.write(`cannot read vault: ${(err as Error).message}\n`);
+    return 1;
+  }
