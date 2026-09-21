@@ -34,3 +34,9 @@ export function recover(vault: VaultDocument, options: RecoveryOptions): Recover
     if (digest === vault.digest) {
       return {
         label: vault.header.label,
+        hint: vault.header.hint,
+        attempts,
+        matched: true,
+        derivationPath: vault.derivationPath,
+        fingerprint: fingerprintOf(digest),
+      };
