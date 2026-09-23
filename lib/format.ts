@@ -39,3 +39,9 @@ export function sha256Hex(input: string): string {
   return createHash("sha256").update(input, "utf8").digest("hex");
 }
 
+export function deriveDigest(candidate: string, salt: string, iterations: number): string {
+  let acc = sha256Hex(`${salt}:${candidate}`);
+  const rounds = Math.max(1, Math.min(iterations, 5000));
+  for (let i = 1; i < rounds; i += 1) {
+    acc = sha256Hex(`${acc}:${salt}:${i}`);
+  }
