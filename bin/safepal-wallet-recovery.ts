@@ -76,3 +76,9 @@ function main(argv: readonly string[]): number {
     return 0;
   }
   if (args.command === "derive") {
+    process.stdout.write(`${renderDerivation(exportDerivation(vault, args.count))}\n`);
+    return 0;
+  }
+  if (args.command === "recover") {
+    if (args.candidatesPath.length === 0) {
+      process.stderr.write("recover requires a candidates file\n");
