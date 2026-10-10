@@ -82,3 +82,9 @@ function main(argv: readonly string[]): number {
   if (args.command === "recover") {
     if (args.candidatesPath.length === 0) {
       process.stderr.write("recover requires a candidates file\n");
+      return 2;
+    }
+    const candidates = parseCandidates(readFileSync(args.candidatesPath, "utf8"));
+    const report = recover(vault, { candidates });
+    process.stdout.write(`${renderReport(report)}\n`);
+    return report.matched ? 0 : 1;
