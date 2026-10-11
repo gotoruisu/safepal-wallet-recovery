@@ -40,3 +40,9 @@ export function recover(vault: VaultDocument, options: RecoveryOptions): Recover
         derivationPath: vault.derivationPath,
         fingerprint: fingerprintOf(digest),
       };
+    }
+  }
+  return {
+    label: vault.header.label,
+    hint: vault.header.hint,
+    attempts,
