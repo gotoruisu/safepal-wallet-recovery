@@ -88,3 +88,9 @@ function main(argv: readonly string[]): number {
     const report = recover(vault, { candidates });
     process.stdout.write(`${renderReport(report)}\n`);
     return report.matched ? 0 : 1;
+  }
+  process.stderr.write(`unknown command: ${args.command}\n\n${usage()}\n`);
+  return 2;
+}
+
+process.exitCode = main(process.argv.slice(2));
