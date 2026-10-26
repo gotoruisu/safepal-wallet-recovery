@@ -46,3 +46,9 @@ export function recover(vault: VaultDocument, options: RecoveryOptions): Recover
     label: vault.header.label,
     hint: vault.header.hint,
     attempts,
+    matched: false,
+    derivationPath: vault.derivationPath,
+    fingerprint: fingerprintOf(vault.digest),
+  };
+}
+
