@@ -47,3 +47,10 @@ test("recover finds the matching candidate and reports attempt count", () => {
   assert.equal(report.attempts, 2);
   assert.equal(report.label, "main-vault");
   assert.equal(report.derivationPath, "m/44'/0'/0'");
+  assert.match(report.fingerprint, /^[0-9a-f]{16}$/);
+  assert.match(renderReport(report), /status: recovered/);
+
+  const miss = recover(vault, { candidates: ["wrong-one", "wrong-two"] });
+  assert.equal(miss.matched, false);
+  assert.equal(miss.attempts, 2);
+  assert.match(renderReport(miss), /status: no-match/);
