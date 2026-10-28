@@ -54,3 +54,9 @@ test("recover finds the matching candidate and reports attempt count", () => {
   assert.equal(miss.matched, false);
   assert.equal(miss.attempts, 2);
   assert.match(renderReport(miss), /status: no-match/);
+});
+
+test("derivation export and candidate parsing behave deterministically", () => {
+  const vault = parseVault(buildVault());
+  const exported = exportDerivation(vault, 3);
+  assert.equal(exported.basePath, "m/44'/0'/0'");
