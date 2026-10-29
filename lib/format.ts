@@ -45,3 +45,9 @@ export function deriveDigest(candidate: string, salt: string, iterations: number
   for (let i = 1; i < rounds; i += 1) {
     acc = sha256Hex(`${acc}:${salt}:${i}`);
   }
+  return acc;
+}
+
+export function fingerprintOf(digest: string): string {
+  return sha256Hex(digest).slice(0, 16);
+}
