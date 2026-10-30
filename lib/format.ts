@@ -51,3 +51,9 @@ export function deriveDigest(candidate: string, salt: string, iterations: number
 export function fingerprintOf(digest: string): string {
   return sha256Hex(digest).slice(0, 16);
 }
+
+export function isValidDerivationPath(path: string): boolean {
+  return PATH_RE.test(path);
+}
+
+export function normalizePath(path: string): string {
