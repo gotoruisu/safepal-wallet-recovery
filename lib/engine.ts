@@ -52,3 +52,8 @@ export function recover(vault: VaultDocument, options: RecoveryOptions): Recover
   };
 }
 
+export function recoverFromText(raw: string, options: RecoveryOptions): RecoveryReport {
+  const vault = parseVault(raw);
+  return recover(vault, options);
+}
+
