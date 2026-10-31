@@ -60,3 +60,9 @@ test("derivation export and candidate parsing behave deterministically", () => {
   const vault = parseVault(buildVault());
   const exported = exportDerivation(vault, 3);
   assert.equal(exported.basePath, "m/44'/0'/0'");
+  assert.equal(exported.entries.length, 3);
+  assert.deepEqual(
+    exported.entries.map((entry) => entry.path),
+    ["m/44'/0'/0'/0'", "m/44'/0'/0'/1'", "m/44'/0'/0'/2'"],
+  );
+  assert.equal(exported.entries[0].depth, 4);
