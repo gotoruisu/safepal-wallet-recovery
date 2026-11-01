@@ -66,3 +66,9 @@ test("derivation export and candidate parsing behave deterministically", () => {
     ["m/44'/0'/0'/0'", "m/44'/0'/0'/1'", "m/44'/0'/0'/2'"],
   );
   assert.equal(exported.entries[0].depth, 4);
+  assert.equal(exported.entries[0].hardened, true);
+
+  const expanded = expandPath("m/44'/60'/0'", 2);
+  assert.deepEqual(expanded.map((entry) => entry.index), [0, 1]);
+  assert.deepEqual(parseCandidates("  first \n\n second\r\n"), ["first", "second"]);
+});
