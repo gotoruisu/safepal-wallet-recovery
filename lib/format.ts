@@ -57,3 +57,8 @@ export function isValidDerivationPath(path: string): boolean {
 }
 
 export function normalizePath(path: string): string {
+  const trimmed = path.trim();
+  if (!isValidDerivationPath(trimmed)) {
+    throw new Error(`invalid derivation path: ${path}`);
+  }
+  return trimmed;
