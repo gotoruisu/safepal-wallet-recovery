@@ -62,3 +62,9 @@ export function normalizePath(path: string): string {
     throw new Error(`invalid derivation path: ${path}`);
   }
   return trimmed;
+}
+
+export function parseVault(raw: string): VaultDocument {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
