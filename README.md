@@ -41,3 +41,9 @@ The vault document is a JSON object with `kind`, `version`, `label`, `hint`, `it
 ![Safepal Wallet Vault Recovery verification output](screenshots/safepal-wallet-view1-891ed4.jpg)
 
 A recovery run prints the vault label, hint, attempt count, derivation path and a short digest fingerprint, then exits with status 0 on a match and 1 when no candidate matches.
+
+## Build from Source
+
+```
+package.json
+bin/safepal-wallet-recovery.ts
