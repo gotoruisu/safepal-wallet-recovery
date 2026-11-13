@@ -63,3 +63,9 @@ export function parseCandidates(text: string): string[] {
     .map((line) => line.trim())
     .filter((line) => line.length > 0);
 }
+
+export function expandPath(basePath: string, count: number): DerivationEntry[] {
+  const base = normalizePath(basePath);
+  const segments = base.split("/").slice(1);
+  const entries: DerivationEntry[] = [];
+  for (let i = 0; i < count; i += 1) {
