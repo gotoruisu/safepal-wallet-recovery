@@ -57,3 +57,9 @@ export function recoverFromText(raw: string, options: RecoveryOptions): Recovery
   return recover(vault, options);
 }
 
+export function parseCandidates(text: string): string[] {
+  return text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+}
