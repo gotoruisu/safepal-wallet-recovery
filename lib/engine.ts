@@ -69,3 +69,9 @@ export function expandPath(basePath: string, count: number): DerivationEntry[] {
   const segments = base.split("/").slice(1);
   const entries: DerivationEntry[] = [];
   for (let i = 0; i < count; i += 1) {
+    const index = segments.length > 0 ? Number(segments[segments.length - 1].replace("'", "")) + i : i;
+    const hardened = segments.length > 0 ? segments[segments.length - 1].endsWith("'") : true;
+    entries.push({
+      index,
+      path: `${base}/${index}${hardened ? "'" : ""}`,
+      depth: segments.length + 1,
