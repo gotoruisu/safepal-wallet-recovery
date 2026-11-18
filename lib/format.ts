@@ -68,3 +68,9 @@ export function parseVault(raw: string): VaultDocument {
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw);
+  } catch (err) {
+    throw new Error(`vault is not valid JSON: ${(err as Error).message}`);
+  }
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    throw new Error("vault document must be a JSON object");
+  }
