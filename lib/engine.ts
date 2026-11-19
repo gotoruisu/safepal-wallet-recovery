@@ -75,3 +75,9 @@ export function expandPath(basePath: string, count: number): DerivationEntry[] {
       index,
       path: `${base}/${index}${hardened ? "'" : ""}`,
       depth: segments.length + 1,
+      hardened,
+    });
+  }
+  return entries;
+}
+
