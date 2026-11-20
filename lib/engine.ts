@@ -81,3 +81,9 @@ export function expandPath(basePath: string, count: number): DerivationEntry[] {
   return entries;
 }
 
+export function exportDerivation(vault: VaultDocument, count = 3): DerivationExport {
+  const basePath = vault.derivationPath.length > 0 ? vault.derivationPath : DEFAULT_ACCOUNT_PATH;
+  return {
+    label: vault.header.label,
+    basePath,
+    entries: expandPath(basePath, count),
