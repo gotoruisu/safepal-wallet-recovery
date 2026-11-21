@@ -74,3 +74,9 @@ export function parseVault(raw: string): VaultDocument {
   if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
     throw new Error("vault document must be a JSON object");
   }
+  const record = parsed as Record<string, unknown>;
+  const kind = record.kind;
+  if (typeof kind !== "string" || !KNOWN_KINDS.includes(kind as VaultKind)) {
+    throw new Error(`unsupported vault kind: ${String(kind)}`);
+  }
+  const version = record.version;
