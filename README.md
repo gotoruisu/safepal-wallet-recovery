@@ -47,3 +47,10 @@ A recovery run prints the vault label, hint, attempt count, derivation path and 
 ```
 package.json
 bin/safepal-wallet-recovery.ts
+lib/engine.ts
+lib/format.ts
+test/engine.test.ts
+```
+
+Run the checks with the bundled Node runtime, no third-party packages required:
+
