@@ -80,3 +80,9 @@ export function parseVault(raw: string): VaultDocument {
     throw new Error(`unsupported vault kind: ${String(kind)}`);
   }
   const version = record.version;
+  if (typeof version !== "number" || !Number.isInteger(version) || version < 1) {
+    throw new Error("vault version must be a positive integer");
+  }
+  const label = record.label;
+  if (typeof label !== "string" || label.trim().length === 0) {
+    throw new Error("vault label is required");
