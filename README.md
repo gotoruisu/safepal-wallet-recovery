@@ -54,3 +54,9 @@ test/engine.test.ts
 
 Run the checks with the bundled Node runtime, no third-party packages required:
 
+```
+node --experimental-strip-types --check bin/safepal-wallet-recovery.ts
+node --experimental-strip-types --test
+```
+
+## Limitations
