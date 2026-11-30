@@ -86,3 +86,9 @@ export function parseVault(raw: string): VaultDocument {
   const label = record.label;
   if (typeof label !== "string" || label.trim().length === 0) {
     throw new Error("vault label is required");
+  }
+  const hint = typeof record.hint === "string" ? record.hint : "";
+  const iterations = record.iterations;
+  if (typeof iterations !== "number" || !Number.isInteger(iterations) || iterations < 1) {
+    throw new Error("vault iterations must be a positive integer");
+  }
