@@ -60,3 +60,9 @@ node --experimental-strip-types --test
 ```
 
 ## Limitations
+
+Recovery is a bounded dictionary attempt over the candidate file you supply; it does not guess or generate passphrases. The digest check is an offline verification of the stored vault record, not a decryption of the original keystore ciphertext, and the exported derivation paths are derived from the vault header only. Keep candidate files and vault backups on local storage.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
