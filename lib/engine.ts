@@ -87,3 +87,9 @@ export function exportDerivation(vault: VaultDocument, count = 3): DerivationExp
     label: vault.header.label,
     basePath,
     entries: expandPath(basePath, count),
+  };
+}
+
+export function hardenedIndex(index: number): number {
+  return index + HARDENED_OFFSET;
+}
