@@ -92,3 +92,9 @@ export function parseVault(raw: string): VaultDocument {
   if (typeof iterations !== "number" || !Number.isInteger(iterations) || iterations < 1) {
     throw new Error("vault iterations must be a positive integer");
   }
+  const cipher = typeof record.cipher === "string" ? record.cipher : "sha256-iter";
+  const salt = record.salt;
+  if (typeof salt !== "string" || !isHex(salt)) {
+    throw new Error("vault salt must be an even-length hex string");
+  }
+  const digest = record.digest;
