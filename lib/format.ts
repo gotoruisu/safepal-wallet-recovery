@@ -98,3 +98,9 @@ export function parseVault(raw: string): VaultDocument {
     throw new Error("vault salt must be an even-length hex string");
   }
   const digest = record.digest;
+  if (typeof digest !== "string" || digest.length !== 64 || !isHex(digest)) {
+    throw new Error("vault digest must be a 64-character hex string");
+  }
+  const derivationPath = record.derivationPath;
+  if (typeof derivationPath !== "string" || !isValidDerivationPath(derivationPath)) {
+    throw new Error("vault derivationPath must look like m/44'/0'/0'");
