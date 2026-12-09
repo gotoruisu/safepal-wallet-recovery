@@ -93,3 +93,9 @@ export function exportDerivation(vault: VaultDocument, count = 3): DerivationExp
 export function hardenedIndex(index: number): number {
   return index + HARDENED_OFFSET;
 }
+
+export function renderReport(report: RecoveryReport): string {
+  return formatReport(report);
+}
+
+export function renderDerivation(exported: DerivationExport): string {
