@@ -104,3 +104,8 @@ export function parseVault(raw: string): VaultDocument {
   const derivationPath = record.derivationPath;
   if (typeof derivationPath !== "string" || !isValidDerivationPath(derivationPath)) {
     throw new Error("vault derivationPath must look like m/44'/0'/0'");
+  }
+  return {
+    header: { kind: kind as VaultKind, version, label: label.trim(), hint, iterations, cipher },
+    salt,
+    digest: digest.toLowerCase(),
