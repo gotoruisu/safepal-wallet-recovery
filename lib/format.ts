@@ -109,3 +109,9 @@ export function parseVault(raw: string): VaultDocument {
     header: { kind: kind as VaultKind, version, label: label.trim(), hint, iterations, cipher },
     salt,
     digest: digest.toLowerCase(),
+    derivationPath,
+  };
+}
+
+export function formatReport(report: RecoveryReport): string {
+  const status = report.matched ? "recovered" : "no-match";
