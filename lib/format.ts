@@ -115,3 +115,9 @@ export function parseVault(raw: string): VaultDocument {
 
 export function formatReport(report: RecoveryReport): string {
   const status = report.matched ? "recovered" : "no-match";
+  const lines = [
+    `label: ${report.label}`,
+    `status: ${status}`,
+    `attempts: ${report.attempts}`,
+    `derivation: ${report.derivationPath}`,
+    `fingerprint: ${report.fingerprint}`,
