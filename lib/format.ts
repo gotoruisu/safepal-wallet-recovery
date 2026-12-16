@@ -121,3 +121,9 @@ export function formatReport(report: RecoveryReport): string {
     `attempts: ${report.attempts}`,
     `derivation: ${report.derivationPath}`,
     `fingerprint: ${report.fingerprint}`,
+  ];
+  if (report.hint.length > 0) {
+    lines.splice(1, 0, `hint: ${report.hint}`);
+  }
+  return lines.join("\n");
+}
