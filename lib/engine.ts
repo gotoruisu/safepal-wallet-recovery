@@ -99,3 +99,9 @@ export function renderReport(report: RecoveryReport): string {
 }
 
 export function renderDerivation(exported: DerivationExport): string {
+  const lines = [`label: ${exported.label}`, `base: ${exported.basePath}`];
+  for (const entry of exported.entries) {
+    lines.push(`${entry.index}\t${entry.path}\tdepth=${entry.depth}`);
+  }
+  return lines.join("\n");
+}
